@@ -1,0 +1,15 @@
+/* Alert dialog component; toggle .is-open on .alert-scrim and remove [hidden] on .alert-modal from the app script. */
+.alert-scrim{position:fixed;inset:0;z-index:8;background:#18204440;backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.alert-modal[hidden]{display:none}
+.alert-modal{position:fixed;z-index:9;top:50%;left:50%;transform:translate(-50%,-46%) scale(.97);width:min(390px,calc(100% - 34px));padding:32px 34px 28px;border:1px solid #eef0f7;border-radius:22px;background:white;text-align:center;box-shadow:0 28px 90px #17204435;opacity:0;visibility:hidden;transition:opacity .22s,transform .22s,visibility .22s}
+.alert-modal.is-open{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+.alert-scrim.is-open{opacity:1;visibility:visible}
+.alert-symbol{width:48px;height:48px;margin:0 auto 17px;border-radius:16px;display:grid;place-items:center;background:#fff3e8;color:#e48b36;font:700 24px var(--display);box-shadow:inset 0 0 0 1px #f9dfc5}
+.alert-kicker{margin:0 0 8px;color:#a27c56;font-size:9px;font-weight:700;letter-spacing:1.6px}
+.alert-modal h2{margin:0;color:var(--ink);font:700 27px/1.12 var(--display);letter-spacing:-1.2px}
+.alert-modal>p:not(.alert-kicker){max-width:290px;margin:12px auto 20px;color:var(--muted);font-size:12px;line-height:1.65}
+.alert-dismiss{min-width:130px;padding:11px 16px;gap:18px;border-radius:9px;font-size:12px}
+.alert-dismiss span{font-size:16px}
+.alert-close{position:absolute;right:13px;top:11px;width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:#9299ab;font-size:21px;cursor:pointer}
+.alert-close:hover{background:#f2f3f8}
+@media(prefers-reduced-motion:reduce){.alert-modal,.alert-scrim{transition:none}}
