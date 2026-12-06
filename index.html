@@ -1,55 +1,51 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7ff">
+  <meta name="description" content="Descubra as estatísticas públicas de qualquer perfil do GitHub.">
+  <title>GitHub Analyzer — veja seu código por outro ângulo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-
-<body>
-
-    <nav class="navbar sm:navbar-expand bg-1 fg-2">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#">Navbar</a>
-            <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer"
-                data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon" aria-hidden="true"></span>
-            </button>
-            <dialog class="drawer drawer-end" id="navbarNavAltMarkup" aria-labelledby="navbarNavAltMarkupLabel">
-                <div class="drawer-header">
-                    <h5 class="drawer-title" id="navbarNavAltMarkupLabel">Menu</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
-                </div>
-                <div class="drawer-body">
-                    <div class="nav nav-pills navbar-nav">
-
-                        <a class="nav-link active" aria-current="page" href="#">Home</a>
-                        <a class="nav-link" href="#">Features</a>
-                        <a class="nav-link" href="#">Pricing</a>
-                        <a class="nav-link disabled" aria-disabled="true">Disabled</a>
-                    </div>
-                </div>
-            </dialog>
-        </div>
-    </nav>
-    <section class="card" style="max-width: 320px">
-        <img src="..." class="card-img-top" alt="...">
-        <div class="card-body">
-            <h4 class="card-title">Card title</h4>
-            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s
-                content.</p>
-            <a href="#" class="btn-solid theme-primary">Go somewhere</a>
-        </div>
+<body class="landing">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="GitHub Analyzer, início">
+      <span class="brand-mark" aria-hidden="true">⌘</span><span>github<span class="brand-accent">analyzer</span></span>
+    </a>
+    <span class="header-note"><span class="live-dot"></span> Seu perfil, em perspectiva</span>
+  </header>
+  <main class="landing-main">
+    <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+    <section class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Uma nova leitura do seu GitHub</p>
+      <h1>Vamos analisar<br>o seu <span class="headline-accent">GitHub?</span></h1>
+      <p class="hero-description">Transforme seus repositórios, contribuições e linguagens em uma visão clara da sua jornada como pessoa desenvolvedora.</p>
+      <a class="primary-button" href="home.html">Analisar meu GitHub <span aria-hidden="true">↗</span></a>
+      <p class="micro-copy"><span aria-hidden="true">✦</span> Só precisamos do seu nome de usuário público.</p>
     </section>
-
-
-    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
-        crossorigin="anonymous"></script>
+    <aside class="preview-column" aria-label="Prévia de análise do GitHub">
+      <div class="orbit orbit-large"></div><div class="orbit orbit-small"></div>
+      <div class="mascot-card">
+        <div class="mascot-topline"><span>SEU COMPANHEIRO DE ANÁLISE</span><span class="sparkle">✳</span></div>
+        <svg class="mascot" viewBox="0 0 240 190" role="img" aria-label="Mascote azul sorrindo">
+          <path fill="#3448df" d="M42 68V45a7 7 0 0 1 14 0v13c-5 2-10 5-14 10Zm142-10V45a7 7 0 0 1 14 0v23c-4-4-9-8-14-10Z"/>
+          <path fill="#3448df" d="M42 72c-12 7-19 20-19 35 0 17 8 31 21 38l8-68-10-5Zm156 0 10-5c12 7 19 20 19 35 0 17-8 31-21 38l-8-68Z"/>
+          <path fill="#3448df" d="M120 10c-51 0-91 32-91 77 0 27 14 47 34 61l-8 24 31-13c11 4 22 6 34 6 51 0 91-33 91-78S171 10 120 10Z"/>
+          <rect x="52" y="45" width="136" height="76" rx="31" fill="#fff"/>
+          <path d="M82 81c6-8 18-8 24 0M134 81c6-8 18-8 24 0" fill="none" stroke="#3448df" stroke-width="7" stroke-linecap="round"/>
+          <path d="M108 94q12 12 24 0" fill="none" stroke="#3448df" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <p class="mascot-caption">Oi! Eu vou nessa jornada com você.</p>
+      </div>
+      <div class="floating-chip chip-commits"><span class="chip-icon">↗</span><span><b>Suas contribuições</b><small>contam uma história</small></span></div>
+      <div class="floating-chip chip-languages"><span class="language-dots"><i></i><i></i><i></i></span><span><b>Seus projetos</b><small>em um só lugar</small></span></div>
+      <span class="decor decor-star">✳</span><span class="decor decor-plus">＋</span>
+    </aside>
+  </main>
+  <footer class="site-footer"><span>Feito para quem constrói.</span><span>GitHub Analyzer <span class="footer-separator">·</span> 2026</span></footer>
 </body>
-
 </html>
