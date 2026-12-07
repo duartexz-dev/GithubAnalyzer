@@ -1,8 +1,20 @@
 
-function ConfirmGithub() {
+async function ConfirmGithub() {
     const github = document.getElementById("github-user").value;
     let text = document.getElementById("modal-title");
 
+    if (!github) {
+        setTimeout(() => {
+            text.innerHTML = `Precisamos do seu <br><span class="headline-accent">GitHub</span> para o bot procurar seus dados.`;
+        }, 1000)
+    }
+    const data = await SearchGithub(github);
+
+    if (!data) {
+        text.textContent = "Perfil não encontrado";
+        return;
+    }
+    const account = MyAccount(data)
 
 };
 
@@ -12,7 +24,7 @@ async function SearchGithub(NickName) {
 
     try {
         const resposnse = await fetch(
-            `https://api.github.com/users/${encodeURIComponent(NickName)}`
+            `https://api.github.com/users/${encodeURIComponent(username)}`
         );
 
         if (!resposnse.ok) {
@@ -27,24 +39,26 @@ async function SearchGithub(NickName) {
         return null
 
     }
-}
-SearchGithub("duartexz-dev").then(data => {
-    console.log(data);
 
-});
 
-function MyAccount(name, avatar, nick, location, bio, repositorios, created_at, updated_at, followers, following, blog) {
-    let account = {
-        Nick: nick,
-        Name: name,
-        Bio: bio,
-        Avatar: avatar,
-        Location: location,
-        Repositórios: repositorios,
-        Accounte_Created: created_at,
-        Accounte_Upteded: updated_at,
-        Followers: followers,
-        Following: following,
-        Blog: blog
-    }
 }
+
+
+function MyAccount(data) {
+    const account = {
+        Nick: data.login,
+        Name: data.name,
+        Bio: data.bio,
+        Avatar: data.avatar_url,
+        Location: data.location,
+        Repositories: data.public_repos,
+        Account_Created: data.created_at,
+        Account_Updated: data.updated_at,
+        Followers: data.followers,
+        Following: data.following,
+        Blog: data.blog
+    };
+    return account;
+}
+
+const data = SearchGithub(github)
