@@ -13,12 +13,10 @@
     const clean = value.trim().replace(/^https?:\/\/(www\.)?github\.com\//i, "").replace(/^@/, "").replace(/\/$/, "");
     return /^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(clean) ? clean : null;
   }
-
   function setText(id, value, fallback = "Não informado") {
     const node = document.getElementById(id);
     if (node) node.textContent = value || fallback;
   }
-
   function showAlert(title, message) {
     document.getElementById("alert-title").textContent = title;
     document.getElementById("alert-description").textContent = message;
@@ -27,14 +25,12 @@
     alertScrim.classList.add("is-open");
     alertDialog.querySelector("[data-close-alert]").focus();
   }
-
   function dismissAlert() {
     alertDialog.classList.remove("is-open");
     alertScrim.classList.remove("is-open");
     window.setTimeout(() => { alertDialog.hidden = true; }, 220);
     input.focus();
   }
-
   closeAlert.forEach(button => button.addEventListener("click", dismissAlert));
   alertScrim.addEventListener("click", dismissAlert);
   document.addEventListener("keydown", event => {
@@ -52,13 +48,19 @@
     setText("profile-repos", user.public_repos.toLocaleString("pt-BR"));
     setText("profile-followers", user.followers.toLocaleString("pt-BR"));
     setText("profile-following", user.following.toLocaleString("pt-BR"));
-    setText("profile-created", new Date(user.created_at).toLocaleDateString("pt-BR", { month: "short", year: "numeric" }));
+    const created = new Date(user.created_at);
+    setText("profile-created", created.toLocaleDateString("pt-BR", { month: "short", year: "numeric" }));
+    setText("profile-created-card", String(created.getFullYear()));
     const profileLink = document.getElementById("profile-link");
     profileLink.href = user.html_url;
     profileLink.hidden = false;
+    const repoUrl = user.html_url + "?tab=repositories";
     const repoLink = document.getElementById("repositories-link");
-    repoLink.href = user.html_url + "?tab=repositories";
+    repoLink.href = repoUrl;
     repoLink.hidden = false;
+    const allReposLink = document.getElementById("repositories-link-secondary");
+    allReposLink.href = repoUrl;
+    allReposLink.hidden = false;
     const blogLink = document.getElementById("profile-blog");
     if (user.blog) {
       blogLink.href = /^https?:\/\//i.test(user.blog) ? user.blog : `https://${user.blog}`;
@@ -100,13 +102,10 @@
       showAlert("Confira o usuário", "Digite um nome de usuário válido ou cole um link de perfil do GitHub.");
       return;
     }
-
     submit.disabled = true;
-    submit.classList.add("is-loading");
     backdrop.classList.add("is-loading");
     document.getElementById("loading-copy").hidden = false;
     document.getElementById("loading-mascot").classList.add("thinking");
-
     try {
       const [userResponse] = await Promise.all([
         fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, { headers: { Accept: "application/vnd.github+json" } }),
@@ -126,10 +125,8 @@
       showAlert("Não foi possível analisar", error.message);
     } finally {
       submit.disabled = false;
-      submit.classList.remove("is-loading");
     }
   }
-
   submit.addEventListener("click", analyzeProfile);
   input.addEventListener("keydown", event => {
     if (event.key === "Enter") {
