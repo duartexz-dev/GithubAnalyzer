@@ -874,3 +874,7 @@ a {
 .profile-content[hidden]{display:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:600px){.profile-banner{align-items:flex-start;gap:14px;padding:16px}.profile-avatar-frame{width:72px;height:72px;border-radius:17px}.profile-banner>.summary-badge{position:absolute;right:14px;top:14px;font-size:0;padding:8px}.profile-identity h1{font-size:22px;padding-right:30px}.repository-grid{grid-template-columns:1fr}.profile-extras{gap:8px 11px}}
+
+.welcome-modal[hidden]{display:none}
+.dashboard-backdrop.has-profile{filter:none;opacity:1;pointer-events:auto;user-select:auto}
+.dashboard-backdrop.has-profile .dashboard-main{filter:none}
