@@ -2,15 +2,16 @@
 async function ConfirmGithub() {
     const github = document.getElementById("github-user").value;
     let text = document.getElementById("modal-title");
+    const data = await SearchGithub(github);
 
     if (!github) {
         setTimeout(() => {
             text.innerHTML = `Precisamos do seu <br><span class="headline-accent">GitHub</span> para o bot procurar seus dados.`;
         }, 1000)
     }
-    const data = await SearchGithub(github);
 
-    if (!data) {
+
+    else if (!data) {
         text.textContent = "Perfil não encontrado";
         return;
     }
