@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7ff">
-  <meta name="description" content="Veja os dados públicos de um perfil do GitHub.">
+  <meta name="theme-color" content="#10131d">
+  <meta name="description" content="Painel de análise de perfil GitHub.">
   <title>Seu painel — GitHub Analyzer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,73 +14,62 @@
 </head>
 <body class="dashboard">
   <div class="dashboard-backdrop">
-    <header class="site-header">
+    <header class="site-header dashboard-header">
       <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⌘</span><span>github<span class="brand-accent">analyzer</span></span></a>
-      <a class="back-link" href="index.html">← Início</a>
+      <div class="header-tools"><span class="connection-pill"><i></i> GitHub público</span><a class="back-link" href="index.html">← Início</a></div>
     </header>
     <main class="dashboard-main">
-      <section class="dashboard-heading" id="empty-dashboard">
-        <p class="eyebrow"><span class="eyebrow-line"></span> SEU RESUMO EM UM SÓ LUGAR</p>
-        <h1>Seu trabalho merece<br><span class="headline-accent">ser visto.</span></h1>
-        <p>Informe seu perfil para ver seus dados públicos do GitHub.</p>
+      <section class="dashboard-heading">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> VISÃO GERAL DO PERFIL</p><h1>Seu código.<br><span class="headline-accent">Sua trajetória.</span></h1></div>
+        <p class="dashboard-intro">Um lugar para acompanhar seus projetos, atividade e comunidade.</p>
       </section>
-      <section id="profile-content" hidden aria-live="polite">
-        <div class="profile-banner">
-          <div class="profile-avatar-frame"><img id="profile-avatar" src="" alt=""></div>
-          <div class="profile-identity">
-            <p class="muted-label">PERFIL DO GITHUB</p>
-            <h1 id="profile-name"></h1>
-            <p class="profile-login" id="profile-login"></p>
-            <p class="profile-bio" id="profile-bio"></p>
-            <div class="profile-extras"><span id="profile-location"></span><a id="profile-blog" hidden target="_blank" rel="noreferrer"></a><span>Desde <b id="profile-created"></b></span></div>
-            <div class="profile-actions"><a class="primary-button profile-action" id="profile-link" hidden target="_blank" rel="noreferrer">Ver perfil <span aria-hidden="true">↗</span></a><a class="secondary-button profile-action" id="repositories-link" hidden target="_blank" rel="noreferrer">Repositórios <span aria-hidden="true">↗</span></a></div>
-          </div>
-          <span class="summary-badge"><i></i> Perfil público</span>
+      <section class="profile-banner">
+        <div class="profile-avatar-frame avatar-empty" aria-hidden="true">GH</div>
+        <div class="profile-identity">
+          <p class="muted-label">PERFIL DO GITHUB</p><h2 class="profile-name-placeholder">Seu perfil aparecerá aqui</h2>
+          <p class="profile-login">@seu-usuario</p><p class="profile-bio">Sua bio será exibida quando os dados estiverem conectados.</p>
+          <div class="profile-extras"><span>⌖ Localização</span><span>↗ Site pessoal</span></div>
         </div>
-        <section class="stats-grid profile-stats" aria-label="Estatísticas do perfil">
-          <article class="stat-card"><span class="stat-icon">▤</span><p>REPOSITÓRIOS</p><strong id="profile-repos">—</strong><small>projetos públicos</small></article>
-          <article class="stat-card"><span class="stat-icon">✳</span><p>SEGUIDORES</p><strong id="profile-followers">—</strong><small>pessoas na comunidade</small></article>
-          <article class="stat-card"><span class="stat-icon">⌁</span><p>SEGUINDO</p><strong id="profile-following">—</strong><small>perfis acompanhados</small></article>
-          <article class="stat-card"><span class="stat-icon">◷</span><p>CONTA CRIADA</p><strong id="profile-created-card">GitHub</strong><small>parte da comunidade</small></article>
-        </section>
-        <section class="panel repos-panel">
-          <div class="panel-title"><div><span class="eyebrow">PROJETOS PÚBLICOS</span><h2>Repositórios atualizados</h2></div><a id="repositories-link-secondary" class="text-link" href="#" target="_blank" rel="noreferrer" hidden>Ver todos ↗</a></div>
-          <div id="repository-list" class="repository-grid"></div>
-        </section>
+        <div class="profile-buttons"><button class="secondary-button" type="button">Repositórios <span>↗</span></button><button class="secondary-button" type="button">Seguidores <span>↗</span></button></div>
       </section>
+      <section class="stats-grid" aria-label="Estatísticas do perfil">
+        <article class="stat-card"><div class="stat-head"><span class="stat-icon">▤</span><span class="stat-trend">PUBLIC</span></div><p>REPOSITÓRIOS</p><strong>—</strong><small>projetos públicos</small></article>
+        <article class="stat-card"><div class="stat-head"><span class="stat-icon mint-icon">✳</span><span class="stat-trend">COMUNIDADE</span></div><p>SEGUIDORES</p><strong>—</strong><small>pessoas acompanhando</small></article>
+        <article class="stat-card"><div class="stat-head"><span class="stat-icon violet-icon">⌁</span><span class="stat-trend">REDE</span></div><p>SEGUINDO</p><strong>—</strong><small>perfis acompanhados</small></article>
+        <article class="stat-card"><div class="stat-head"><span class="stat-icon gold-icon">◷</span><span class="stat-trend">DESDE</span></div><p>NO GITHUB</p><strong>—</strong><small>ano de criação</small></article>
+      </section>
+      <section class="dashboard-grid">
+        <article class="panel activity-panel">
+          <div class="panel-title"><div><span class="eyebrow">CONSISTÊNCIA</span><h2>Atividade de contribuições</h2></div><span class="period-pill">Últimos 12 meses</span></div>
+          <p class="panel-subtitle">Seu histórico de atividade vai aparecer aqui.</p>
+          <div class="contribution-map" aria-label="Espaço reservado para o mapa de contribuições"><div class="map-months"><span>JAN</span><span>MAR</span><span>MAI</span><span>JUL</span><span>SET</span><span>NOV</span></div><div class="heatmap">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div><div class="map-legend"><span>Menos</span><i></i><i></i><i></i><i></i><i></i><span>Mais</span></div></div>
+        </article>
+        <article class="panel languages-panel"><div class="panel-title"><div><span class="eyebrow">STACK</span><h2>Linguagens</h2></div><span class="panel-symbol">⌘</span></div><div class="language-empty"><div class="language-ring">···</div><p>As linguagens dos seus projetos<br>aparecerão nesta área.</p></div></article>
+      </section>
+      <section class="panel repositories-panel"><div class="panel-title"><div><span class="eyebrow">EM DESTAQUE</span><h2>Repositórios recentes</h2></div><button class="secondary-button" type="button">Ver todos <span>↗</span></button></div><div class="repo-empty"><span class="repo-empty-icon">⌁</span><span>Seus projetos públicos serão listados aqui.</span></div></section>
     </main>
   </div>
   <div class="modal-scrim" aria-hidden="true"></div>
   <section class="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-description">
     <div class="modal-mascot-wrap" id="loading-mascot">
       <svg class="modal-mascot" viewBox="0 0 240 190" role="img" aria-label="Mascote pensando">
-        <path fill="#3448df" d="M42 68V45a7 7 0 0 1 14 0v13c-5 2-10 5-14 10Zm142-10V45a7 7 0 0 1 14 0v23c-4-4-9-8-14-10Z"/>
-        <path fill="#3448df" d="M42 72c-12 7-19 20-19 35 0 17 8 31 21 38l8-68-10-5Zm156 0 10-5c12 7 19 20 19 35 0 17-8 31-21 38l-8-68Z"/>
-        <path fill="#3448df" d="M120 10c-51 0-91 32-91 77 0 27 14 47 34 61l-8 24 31-13c11 4 22 6 34 6 51 0 91-33 91-78S171 10 120 10Z"/>
-        <rect x="52" y="45" width="136" height="76" rx="31" fill="#fff"/>
-        <path d="M82 80q8-9 16-3M137 77q8-7 16 2" fill="none" stroke="#3448df" stroke-width="6" stroke-linecap="round"/>
-        <path d="M109 96q11-5 21 1" fill="none" stroke="#3448df" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="178" cy="35" r="9" fill="#fff" stroke="#3448df" stroke-width="4"/><circle cx="197" cy="19" r="5" fill="#fff" stroke="#3448df" stroke-width="3"/>
+        <path fill="#6478ff" d="M42 68V45a7 7 0 0 1 14 0v13c-5 2-10 5-14 10Zm142-10V45a7 7 0 0 1 14 0v23c-4-4-9-8-14-10Z"/>
+        <path fill="#6478ff" d="M42 72c-12 7-19 20-19 35 0 17 8 31 21 38l8-68-10-5Zm156 0 10-5c12 7 19 20 19 35 0 17-8 31-21 38l-8-68Z"/>
+        <path fill="#6478ff" d="M120 10c-51 0-91 32-91 77 0 27 14 47 34 61l-8 24 31-13c11 4 22 6 34 6 51 0 91-33 91-78S171 10 120 10Z"/>
+        <rect x="52" y="45" width="136" height="76" rx="31" fill="#171b29"/>
+        <path d="M82 80q8-9 16-3M137 77q8-7 16 2" fill="none" stroke="#6478ff" stroke-width="6" stroke-linecap="round"/>
+        <path d="M109 96q11-5 21 1" fill="none" stroke="#6478ff" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="178" cy="35" r="9" fill="#171b29" stroke="#6478ff" stroke-width="4"/><circle cx="197" cy="19" r="5" fill="#171b29" stroke="#6478ff" stroke-width="3"/>
       </svg>
     </div>
-    <p class="eyebrow modal-eyebrow">VAMOS COMEÇAR</p>
-    <h1 id="modal-title">Qual é o seu<br><span class="headline-accent">GitHub?</span></h1>
-    <p id="modal-description" class="modal-description">Digite seu usuário ou cole o link do perfil. Vamos buscar seus dados públicos.</p>
-    <div class="username-form">
-      <label class="sr-only" for="github-user">Link ou usuário do GitHub</label>
-      <span class="input-prefix">github.com/</span><input id="github-user" name="username" type="text" placeholder="seu-usuario" autocomplete="off">
-      <button id="analyze-profile" type="button" class="primary-button form-button">Analisar perfil <span aria-hidden="true">↗</span></button>
-    </div>
-    <p id="loading-copy" class="loading-copy" hidden><span class="loading-dots" aria-hidden="true"></span>Buscando seu GitHub…</p>
-    <p class="privacy-note"><span aria-hidden="true">♧</span> Usamos apenas informações públicas do GitHub.</p>
-  </section>
-  <div class="alert-scrim" aria-hidden="true"></div>
-  <section class="alert-modal" id="profile-alert" role="alertdialog" aria-modal="true" aria-labelledby="alert-title" aria-describedby="alert-description" hidden>
-    <div class="alert-symbol" aria-hidden="true">!</div><p class="alert-kicker">OPS, ALGO ACONTECEU</p>
-    <h2 id="alert-title">Não encontramos<br>esse perfil</h2>
-    <p id="alert-description">Confira o usuário e tente novamente.</p>
-    <button class="primary-button alert-dismiss" type="button" data-close-alert>Entendi <span aria-hidden="true">→</span></button>
-    <button class="alert-close" type="button" data-close-alert aria-label="Fechar aviso">×</button>
+    <p class="eyebrow modal-eyebrow">SEU PONTO DE PARTIDA</p>
+    <h1 id="modal-title">Vamos olhar<br>seu <span class="headline-accent">GitHub?</span></h1>
+    <p id="modal-description" class="modal-description">Digite seu usuário para preparar seu espaço de análise.</p>
+    <div class="username-form"><label class="sr-only" for="github-user">Usuário do GitHub</label><span class="input-prefix">github.com/</span><input id="github-user" name="username" type="text" placeholder="seu-usuario" autocomplete="off"><button id="analyze-profile" type="button" class="primary-button form-button">Continuar <span aria-hidden="true">↗</span></button></div>
+    <p id="loading-copy" class="loading-copy" hidden><span class="loading-dots" aria-hidden="true"></span>Preparando seu painel…</p>
+    <p class="privacy-note">A busca de dados será conectada depois.</p>
   </section>
   <script src="animations.js" defer></script>
 </body>
