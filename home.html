@@ -13,6 +13,7 @@
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="alert.css">
 </head>
 
 <body class="dashboard">
@@ -35,6 +36,22 @@
         </div>
         <span class="summary-badge"><i></i> Visão geral</span>
       </section>
+      =======
+      <section class="dashboard-heading">
+        <p class="eyebrow"><span class="eyebrow-line"></span> SEU RESUMO EM UM SÓ LUGAR</p>
+        <h1>Seu trabalho merece<br><span class="headline-accent">ser visto.</span></h1>
+        <p>Uma visão geral dos seus projetos e da sua evolução.</p>
+      </section>
+      <section class="profile-summary">
+        <div class="profile-person">
+          <div class="avatar-placeholder">GH</div>
+          <div>
+            <p class="muted-label">PERFIL DO GITHUB</p>
+            <h2>Seu perfil aparece aqui</h2><span class="muted-copy">@seu-usuario</span>
+          </div>
+        </div><span class="summary-badge"><i></i> Visão geral</span>
+      </section>
+      >>>>>>> adb045760c8bbb7673e3a5947434fa43caf3f8ac
       <section class="stats-grid" aria-label="Estatísticas do GitHub">
         <article class="stat-card"><span class="stat-icon">▤</span>
           <p>REPOSITÓRIOS</p><strong>—</strong><small>projetos públicos</small>
@@ -102,6 +119,17 @@
         onclick="ConfirmGithub()">Analisar
         perfil <span aria-hidden="true">↗</span></button></div>
     <p class="privacy-note"><span aria-hidden="true">♧</span> Usamos apenas informações públicas do GitHub.</p>
+  </section>
+  <div class="alert-scrim" aria-hidden="true"></div>
+  <section class="alert-modal" role="alertdialog" aria-modal="true" aria-labelledby="alert-title"
+    aria-describedby="alert-description" hidden>
+    <div class="alert-symbol" aria-hidden="true">!</div>
+    <p class="alert-kicker">NÃO FOI DESSA VEZ</p>
+    <h2 id="alert-title">Não encontramos<br>esse perfil</h2>
+    <p id="alert-description">Confira se o nome de usuário está correto e tente novamente. O perfil precisa ser público
+      para aparecer na análise.</p>
+    <button class="primary-button alert-dismiss" type="button">Entendi <span aria-hidden="true">→</span></button>
+    <button class="alert-close" type="button" aria-label="Fechar aviso">×</button>
   </section>
 </body>
 
