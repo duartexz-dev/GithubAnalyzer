@@ -24,7 +24,7 @@
       <section class="profile-banner" aria-label="Resumo do perfil">
         <div class="profile-avatar-frame avatar-empty" role="img" aria-label="Imagem do perfil será exibida aqui">IMG</div>
         <div class="profile-identity"><p class="muted-label">PERFIL DO GITHUB</p><h2 class="profile-name-placeholder">Nome do perfil</h2><p class="profile-login">@usuario</p><p class="profile-bio">A bio pública do perfil aparecerá aqui.</p></div>
-        <div class="profile-buttons"><a class="secondary-button" href="#" aria-disabled="true">Perfil no GitHub <span aria-hidden="true">↗</span></a></div>
+        <div class="profile-buttons"><button class="secondary-button" type="button" disabled>Perfil no GitHub</button></div>
       </section>
 
       <div class="dashboard-grid">
@@ -38,6 +38,7 @@
         <aside class="panel readme-panel" aria-labelledby="readme-title"><div class="panel-title"><div><p class="eyebrow">DOCUMENTAÇÃO DO PERFIL</p><h2 id="readme-title">README</h2></div><span class="period-pill">Perfil</span></div><div class="readme-empty">O README do perfil aparecerá aqui quando existir.</div></aside>
       </div>
 
+      <section class="state-panel state-loading" id="profile-loading" role="status" aria-live="polite" hidden><h2 class="state-title">Buscando perfil</h2><p class="state-copy">Preparando as informações públicas do GitHub.</p></section>
       <section class="state-panel state-empty" id="profile-empty" aria-live="polite"><h2 class="state-title">Pronto para analisar</h2><p class="state-copy">Informe um perfil público do GitHub para começar.</p></section>
       <section class="state-panel state-success" id="profile-success" aria-live="polite" hidden><h2 class="state-title">Perfil disponível</h2><p class="state-copy">Os dados do perfil estão prontos para serem exibidos.</p></section>
       <section class="state-panel state-error" id="profile-error" role="alert" hidden><h2 class="state-title">Não foi possível carregar o perfil</h2><p class="state-copy">Confira o nome de usuário e tente novamente.</p></section>
