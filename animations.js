@@ -35,6 +35,7 @@
 
     isPending = true;
     submit.disabled = true;
+    input.focus();
     backdrop.inert = true;
     backdrop.classList.add("is-loading");
     loadingState.hidden = false;
