@@ -67,7 +67,7 @@ button{color:inherit}
 .dashboard-backdrop{min-height:100vh;transition:filter .2s ease,opacity .2s ease}
 .dashboard-backdrop:not(.dashboard-ready){filter:blur(4px);opacity:.55;pointer-events:none;user-select:none}
 .dashboard-backdrop.is-loading .dashboard-main{filter:blur(2px)}
-.dashboard-header{width:100%;max-width:none;padding-inline:max(var(--space-8),calc((100vw - var(--content-width))/2)}
+.dashboard-header{width:100%;max-width:none;padding-inline:max(var(--space-8),calc((100vw - var(--content-width))/2))}
 .header-tools{display:flex;align-items:center;gap:var(--space-6)}
 .connection-pill{display:flex;align-items:center;gap:var(--space-2);color:var(--color-muted);font-size:12px}
 .connection-pill i{width:7px;height:7px;border-radius:50%;background:var(--color-success)}
