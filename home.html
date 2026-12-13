@@ -19,7 +19,7 @@
       <div class="header-tools"><span class="connection-pill"><i aria-hidden="true"></i> Dados públicos</span><a class="back-link" href="index.html">← Início</a></div>
     </header>
     <main class="dashboard-main">
-      <section class="dashboard-heading"><div><p class="eyebrow">ANÁLISE DE PERFIL</p><h1>Perfil em<br><span class="headline-accent">contexto.</span></h1></div><p class="dashboard-intro">Projetos, bio e README reunidos para leitura rápida.</p></section>
+      <section class="dashboard-heading"><div><p class="eyebrow">ANÁLISE DE PERFIL</p><h1 tabindex="-1">Perfil em<br><span class="headline-accent">contexto.</span></h1></div><p class="dashboard-intro">Projetos, bio e README reunidos para leitura rápida.</p></section>
 
       <section class="profile-banner" aria-label="Resumo do perfil">
         <div class="profile-avatar-frame avatar-empty" role="img" aria-label="Imagem do perfil será exibida aqui">IMG</div>
@@ -60,7 +60,7 @@
     <h1 id="modal-title">Qual perfil<br>vamos <span class="headline-accent">ler?</span></h1>
     <p id="modal-description" class="modal-description">Digite um nome de usuário ou cole o link do perfil no GitHub.</p>
     <div class="username-form"><label class="sr-only" for="github-user">Usuário ou link do GitHub</label><span class="input-prefix">github.com/</span><input id="github-user" name="username" type="text" placeholder="nome-de-usuario" autocomplete="off"><button id="analyze-profile" type="button" class="primary-button form-button">Abrir perfil <span aria-hidden="true">↗</span></button></div>
-    <p id="loading-copy" class="loading-copy" hidden><span class="loading-dots" aria-hidden="true"></span>Preparando o painel…</p>
+    <p id="loading-copy" class="loading-copy" role="status" aria-live="polite" hidden><span class="loading-dots" aria-hidden="true"></span>Preparando o painel…</p>
     <p class="privacy-note">Apenas perfis públicos.</p>
   </section>
   <script src="animations.js" defer></script>
