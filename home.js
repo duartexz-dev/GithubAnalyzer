@@ -4,11 +4,11 @@ async function SearchGithub(NickName) {
     const username = NickName;
 
     try {
-        const resposnse = await fetch(
+        const response = await fetch(
             `https://api.github.com/users/${encodeURIComponent(username)}`
         );
 
-        if (!resposnse.ok) {
+        if (!response.ok) {
             throw new Error("Perfil não encontrado")
         }
         const data = await resposnse.json();
@@ -52,14 +52,16 @@ async function ConfirmGithub() {
         setTimeout(() => {
             text.innerHTML = `Precisamos do seu <br><span class="headline-accent">GitHub</span> para o bot procurar seus dados.`;
         }, 1000)
+        return;
     }
 
+    const data = await SearchGithub(github);
 
-    else if (!data) {
+    if (!data) {
         text.textContent = "Perfil não encontrado";
         return;
     }
-    const data = await SearchGithub(github);
+
     let account = MyAccount(data)
 
     return account;
