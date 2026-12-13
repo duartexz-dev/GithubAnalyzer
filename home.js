@@ -1,24 +1,4 @@
 
-async function ConfirmGithub() {
-    const github = document.getElementById("github-user").value;
-    let text = document.getElementById("modal-title");
-    const data = await SearchGithub(github);
-
-    if (!github) {
-        setTimeout(() => {
-            text.innerHTML = `Precisamos do seu <br><span class="headline-accent">GitHub</span> para o bot procurar seus dados.`;
-        }, 1000)
-    }
-
-
-    else if (!data) {
-        text.textContent = "Perfil não encontrado";
-        return;
-    }
-    const account = MyAccount(data)
-
-};
-
 
 async function SearchGithub(NickName) {
     const username = NickName;
@@ -36,7 +16,7 @@ async function SearchGithub(NickName) {
 
     } catch (error) {
 
-        console.log(Error.message);
+        console.log(error.message);
         return null
 
     }
@@ -62,4 +42,27 @@ function MyAccount(data) {
     return account;
 }
 
-const data = SearchGithub(github)
+async function ConfirmGithub() {
+    const github = document.getElementById("github-user").value;
+    let text = document.getElementById("modal-title");
+
+
+
+    if (!github) {
+        setTimeout(() => {
+            text.innerHTML = `Precisamos do seu <br><span class="headline-accent">GitHub</span> para o bot procurar seus dados.`;
+        }, 1000)
+    }
+
+
+    else if (!data) {
+        text.textContent = "Perfil não encontrado";
+        return;
+    }
+    const data = await SearchGithub(github);
+    let account = MyAccount(data)
+
+    return account;
+
+};
+
