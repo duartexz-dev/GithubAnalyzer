@@ -1,30 +1,23 @@
-async function SearchGithub(NickName) {
-    const username = NickName;
+async function SearchGithub(nickName) {
+    // Aceita tanto o @usuario quanto a URL pública do perfil.
+    const username = nickName
+        .replace(/^https?:\/\/(www\.)?github\.com\//i, "")
+        .replace(/^@/, "")
+        .replace(/\/$/, "")
+        .split("/")[0];
 
     try {
-        const response = await fetch(
-            `https://api.github.com/users/${encodeURIComponent(username)}`
-        );
-
-        if (!response.ok) {
-            throw new Error("Perfil não encontrado")
-        }
-        const data = await response.json();
-        return data;
-
+        const response = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}`);
+        if (!response.ok) throw new Error("Perfil não encontrado");
+        return await response.json();
     } catch (error) {
-
-        console.log(error.message);
-        return null
-
+        console.error(error.message);
+        return null;
     }
-
-
 }
 
-
 function MyAccount(data) {
-    const account = {
+    return {
         Nick: data.login,
         Name: data.name,
         Bio: data.bio,
@@ -37,86 +30,124 @@ function MyAccount(data) {
         Following: data.following,
         Blog: data.blog
     };
-    return account;
+}
+
+function setText(id, value, fallback = "—") {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value === null || value === undefined || value === "" ? fallback : value;
+}
+
+function formatDate(value) {
+    if (!value) return "—";
+    return new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "UTC" })
+        .format(new Date(value));
+}
+
+function showLoading(isLoading) {
+    const button = document.getElementById("analyze-profile");
+    const copy = document.getElementById("loading-copy");
+    if (button) {
+        button.disabled = isLoading;
+        button.textContent = isLoading ? "Buscando…" : "Abrir perfil";
+    }
+    if (copy) copy.hidden = !isLoading;
 }
 
 async function ConfirmGithub() {
-    const github = document.getElementById("github-user").value.trim();
-    let text = document.getElementById("modal-title");
-    let modal = document.getElementById("modal-search");
+    const input = document.getElementById("github-user");
+    const modal = document.getElementById("modal-search");
+    const title = document.getElementById("modal-title");
+    const description = document.getElementById("modal-description");
+    const query = input.value.trim();
+    const emptyState = document.getElementById("profile-empty");
+    const errorState = document.getElementById("profile-error");
 
-    let load = document.getElementById("load");
-
-
-    if (!github) {
-        // load
-        setTimeout(() => {
-            load.style.display = "flex";
-        }, 10)
-        setTimeout(() => {
-            load.style.display = "none";
-        }, 1000)
-        //aviso
-        setTimeout(() => {
-            text.innerHTML = `Precisamos do seu <br><span class="headline-accent">GitHub</span> para o bot procurar seus dados.`;
-        }, 1000)
+    if (!query) {
+        emotion("triste");
+        title.textContent = "Qual perfil vamos ler?";
+        description.textContent = "Digite um nome de usuário ou cole o link do perfil no GitHub.";
+        input.focus();
         return;
     }
 
-    const data = await SearchGithub(github);
+    showLoading(true);
+    emotion("pensando");
+    if (errorState) errorState.hidden = true;
+
+    const data = await SearchGithub(query);
+    showLoading(false);
 
     if (!data) {
-        text.textContent = "Perfil não encontrado";
-
-        setTimeout(() => {
-            load.style.display = "flex";
-        }, 10)
-        setTimeout(() => {
-            load.style.display = "none";
-        }, 1000)
-
+        emotion("triste");
+        title.textContent = "Perfil não encontrado";
+        description.textContent = "Confira o nome de usuário ou o link e tente de novo.";
+        if (errorState) errorState.hidden = false;
         return;
-
     }
 
-    let account = MyAccount(data)
+    const account = MyAccount(data);
+    const avatar = document.getElementById("img-perfil");
+    const avatarFrame = avatar.closest(".profile-avatar-frame");
+    const profileLink = document.getElementById("profile-link");
+    const blog = document.getElementById("blog");
 
-    setTimeout(() => {
-        load.style.display = "flex";
-    }, 10)
-    setTimeout(() => {
-        load.style.display = "none";
-    }, 1000)
-    //aviso
-    setTimeout(() => {
-        text.innerHTML = `Seu perfil do <br><span class="headline-accent">GitHub</span> foi encontrado!!`;
-    }, 1000)
-    setTimeout(() => {
-        modal.style.display = "none";
-        document.querySelector(".dashboard-backdrop").style.filter = "none";
-    }, 1010)
+    avatar.src = account.Avatar;
+    avatar.alt = `Avatar de ${account.Nick}`;
+    avatar.hidden = false;
+    avatarFrame.classList.remove("avatar-empty");
 
-    let imgPerfil = document.getElementById("img-perfil");
-    let nick = document.getElementById("nick");
-    let user = document.getElementById("User");
-    let bio = document.getElementById("bio");
-    let location = document.getElementById("location");
-    let repositories = document.getElementById("repositories");
-    let accountCreated = document.getElementById("account-created");
-    let accountUpdated = document.getElementById("account-updated");
-    let followers = document.getElementById("followers");
-    let following = document.getElementById("following");
-    let blog = document.getElementById("blog");
+    setText("nick", `@${account.Nick}`, "—");
+    setText("name", account.Name, account.Nick);
+    setText("bio", account.Bio, "Este perfil não tem uma bio pública.");
+    setText("repositories", account.Repositories, "0");
+    setText("followers", account.Followers, "0");
+    setText("following", account.Following, "0");
+    setText("location", account.Location);
+    setText("account-created", formatDate(account.Account_Created));
+    setText("account-updated", formatDate(account.Account_Updated));
 
-    imgPerfil.src = account.Avatar;
-    nick.innerHTML = `${account.Name}`;
-    user.innerHTML = `${account.Nick}`;
-    bio.innerHTML = `${account.Bio}`;
-    repositories.innerHTML = `${account.Repositories}`;
-    followers.innerHTML = `${account.Followers}`;
-    location.innerHTML = `${account.Location}`;
-    accountCreated.innerHTML = `${account.Account_Created}`;
-    accountUpdated.innerHTML = `${account.Account_Updated}`;
-    following.innerHTML = `${account.Following}`;
-    blog.innerHTML = `${account.Blog}`;
-};
+    blog.textContent = account.Blog || "—";
+    if (account.Blog) {
+        blog.href = /^https?:\/\//i.test(account.Blog) ? account.Blog : `https://${account.Blog}`;
+    } else {
+        blog.removeAttribute("href");
+    }
+
+    profileLink.href = data.html_url;
+    profileLink.removeAttribute("aria-disabled");
+    profileLink.setAttribute("aria-label", `Abrir o perfil GitHub de ${account.Nick}`);
+
+    if (emptyState) emptyState.hidden = true;
+    document.querySelector(".dashboard-backdrop").classList.add("dashboard-ready");
+    modal.hidden = true;
+    document.querySelector(".dashboard-backdrop").style.filter = "none";
+    emotion("feliz");
+}
+
+// Animação
+function emotion(typeEmotion) {
+    switch (typeEmotion) {
+        case "triste":
+            setHumor("triste");
+            break;
+        case "feliz":
+            setHumor("feliz");
+            break;
+        case "pensando":
+            setHumor("pensando");
+            break;
+        default:
+            console.warn("Emoção desconhecida. Use: triste, feliz ou pensando.");
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const backdrop = document.querySelector(".dashboard-backdrop");
+    if (backdrop) backdrop.style.filter = "blur(4px)";
+    emotion("pensando");
+
+    const input = document.getElementById("github-user");
+    input?.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") ConfirmGithub();
+    });
+});
