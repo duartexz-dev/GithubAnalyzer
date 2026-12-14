@@ -41,12 +41,22 @@ function MyAccount(data) {
 }
 
 async function ConfirmGithub() {
-    const github = document.getElementById("github-user").value;
+    const github = document.getElementById("github-user").value.trim();
     let text = document.getElementById("modal-title");
+    let modal = document.getElementById("modal-search");
 
+    let load = document.getElementById("load");
 
 
     if (!github) {
+        // load
+        setTimeout(() => {
+            load.style.display = "flex";
+        }, 10)
+        setTimeout(() => {
+            load.style.display = "none";
+        }, 1000)
+        //aviso
         setTimeout(() => {
             text.innerHTML = `Precisamos do seu <br><span class="headline-accent">GitHub</span> para o bot procurar seus dados.`;
         }, 1000)
@@ -57,10 +67,34 @@ async function ConfirmGithub() {
 
     if (!data) {
         text.textContent = "Perfil não encontrado";
+
+        setTimeout(() => {
+            load.style.display = "flex";
+        }, 10)
+        setTimeout(() => {
+            load.style.display = "none";
+        }, 1000)
+
         return;
+
     }
 
     let account = MyAccount(data)
+
+    setTimeout(() => {
+        load.style.display = "flex";
+    }, 10)
+    setTimeout(() => {
+        load.style.display = "none";
+    }, 1000)
+    //aviso
+    setTimeout(() => {
+        text.innerHTML = `Seu perfil do <br><span class="headline-accent">GitHub</span> foi encontrado!!`;
+    }, 1000)
+    setTimeout(() => {
+        modal.style.display = "none";
+        document.querySelector(".dashboard-backdrop").style.filter = "none";
+    }, 1010)
 
     return account;
 

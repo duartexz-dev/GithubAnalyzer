@@ -98,7 +98,7 @@
     </main>
   </div>
   <div class="modal-scrim" aria-hidden="true"></div>
-  <section class="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+  <section id="modal-search" class="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
     aria-describedby="modal-description">
     <div class="modal-mascot-wrap" id="loading-mascot">
       <svg class="modal-mascot" viewBox="0 0 240 190" role="img" aria-label="Mascote do GithubAnalyzer">
@@ -127,6 +127,9 @@
         aria-hidden="true"></span>Preparando o painel…</p>
     <p class="privacy-note">Apenas perfis públicos.</p>
   </section>
+  <div id="load" class="loading-overlay">
+    <div class="loading-spinner"></div>
+  </div>
   <script src="home.js" defer></script>
 </body>
 
