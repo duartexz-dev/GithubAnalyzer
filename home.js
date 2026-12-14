@@ -100,7 +100,23 @@ async function ConfirmGithub() {
     let nick = document.getElementById("nick");
     let user = document.getElementById("User");
     let bio = document.getElementById("bio");
+    let location = document.getElementById("location");
+    let repositories = document.getElementById("repositories");
+    let accountCreated = document.getElementById("account-created");
+    let accountUpdated = document.getElementById("account-updated");
+    let followers = document.getElementById("followers");
+    let following = document.getElementById("following");
+    let blog = document.getElementById("blog");
 
-    return account;
-
+    imgPerfil.src = account.Avatar;
+    nick.innerHTML = `${account.Name}`;
+    user.innerHTML = `${account.Nick}`;
+    bio.innerHTML = `${account.Bio}`;
+    repositories.innerHTML = `${account.Repositories}`;
+    followers.innerHTML = `${account.Followers}`;
+    location.innerHTML = `${account.Location}`;
+    accountCreated.innerHTML = `${account.Account_Created}`;
+    accountUpdated.innerHTML = `${account.Account_Updated}`;
+    following.innerHTML = `${account.Following}`;
+    blog.innerHTML = `${account.Blog}`;
 };
