@@ -9,7 +9,7 @@ async function SearchGithub(NickName) {
         if (!response.ok) {
             throw new Error("Perfil não encontrado")
         }
-        const data = await resposnse.json();
+        const data = await response.json();
         return data;
 
     } catch (error) {
