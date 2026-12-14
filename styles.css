@@ -244,8 +244,8 @@ button {
     opacity 0.2s ease;
 }
 .dashboard-backdrop:not(.dashboard-ready) {
-  filter: blur(4px);
-  opacity: 0.55;
+  filter: none !important;
+  opacity: 1 !important;
   pointer-events: none;
   user-select: none;
 }
@@ -780,28 +780,15 @@ button {
 }
 
 /* Motion is limited to active loading and the transition into the dashboard. */
-.modal-scrim {
-  position: fixed;
-  z-index: 5;
-  inset: 0;
-  background: #07090fbd;
-}
 .welcome-modal {
   opacity: 1;
   transition:
     opacity 0.18s ease,
     transform 0.18s ease;
 }
-.modal-scrim {
-  opacity: 1;
-  transition: opacity 0.18s ease;
-}
 .welcome-modal.is-closing {
   opacity: 0;
   transform: translate(-50%, -52%);
-}
-.modal-scrim.is-closing {
-  opacity: 0;
 }
 .dashboard-backdrop {
   transition:
@@ -832,7 +819,6 @@ button {
 }
 @media (prefers-reduced-motion: reduce) {
   .welcome-modal,
-  .modal-scrim,
   .dashboard-backdrop {
     transition: none;
   }

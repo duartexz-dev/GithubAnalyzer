@@ -12,7 +12,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <link rel="stylesheet" href="alert.css">
 </head>
 
@@ -34,13 +34,14 @@
       </section>
 
       <section class="profile-banner" aria-label="Resumo do perfil">
-        <div class="profile-avatar-frame avatar-empty" role="img" aria-label="Imagem do perfil será exibida aqui">IMG
+        <div class="profile-avatar-frame avatar-empty" role="img" aria-label="Imagem do perfil será exibida aqui">
+          <img id="img-perfil" src="" alt="IMG" width="100px" style="border: 2px;">
         </div>
         <div class="profile-identity">
           <p class="muted-label">PERFIL DO GITHUB</p>
-          <h2 class="profile-name-placeholder">Nome do perfil</h2>
-          <p class="profile-login">@usuario</p>
-          <p class="profile-bio">A bio pública do perfil aparecerá aqui.</p>
+          <h2 id="nick" class="profile-name-placeholder">Nome do perfil</h2>
+          <p id="User" class="profile-login">@usuario</p>
+          <p id="bio" class="profile-bio">A bio pública do perfil aparecerá aqui.</p>
         </div>
         <div class="profile-buttons"><button class="secondary-button" type="button" disabled>Perfil no GitHub</button>
         </div>
@@ -97,7 +98,8 @@
       </section>
     </main>
   </div>
-  <div class="modal-scrim" aria-hidden="true"></div>
+
+
   <section id="modal-search" class="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
     aria-describedby="modal-description">
     <div class="modal-mascot-wrap" id="loading-mascot">

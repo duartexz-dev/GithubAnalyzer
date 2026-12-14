@@ -96,6 +96,11 @@ async function ConfirmGithub() {
         document.querySelector(".dashboard-backdrop").style.filter = "none";
     }, 1010)
 
+    let imgPerfil = document.getElementById("img-perfil");
+    let nick = document.getElementById("nick");
+    let user = document.getElementById("User");
+    let bio = document.getElementById("bio");
+
     return account;
 
 };
