@@ -35,4 +35,7 @@ function setHumor(humor) {
     });
 }
 
-document.addEventListener("DOMContentLoaded", () => setHumor("feliz"));
+document.addEventListener("DOMContentLoaded", () => {
+    const humorInicial = document.body.classList.contains("landing") ? "pensando" : "feliz";
+    setHumor(humorInicial);
+});

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=4">
 </head>
@@ -25,23 +25,24 @@
     </header>
     <main class="dashboard-main">
       <section class="dashboard-heading">
-        <h1 tabindex="-1">Perfil em contexto</h1>
-        <p class="dashboard-intro">Projetos, bio e README reunidos para leitura rápida.</p>
-        <div class="heading-mascot" data-mascot></div>
+        <h1 tabindex="-1">Perfil público</h1>
+        <p class="dashboard-intro">Uma leitura clara da identidade, dos projetos e do README.</p>
       </section>
 
       <section class="profile-banner" aria-label="Resumo do perfil">
-        <div class="profile-avatar-frame avatar-empty">
-          <span class="avatar-fallback" aria-hidden="true">GH</span>
-          <img id="img-perfil" alt="" width="112" height="112" hidden>
+        <div class="profile-top">
+          <div class="profile-avatar-frame avatar-empty">
+            <span class="avatar-fallback" aria-hidden="true">GH</span>
+            <img id="img-perfil" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="112" height="112">
+          </div>
+          <div class="profile-identity">
+            <h2 id="name" class="profile-name"><span id="nick">Nome do perfil</span></h2>
+            <p class="profile-login">@<span id="User">usuario</span></p>
+            <p id="bio" class="profile-bio">A bio pública do perfil aparecerá aqui.</p>
+          </div>
+          <div class="profile-buttons"><a id="profile-link" class="secondary-button" href="#" target="_blank"
+              rel="noopener noreferrer" aria-disabled="true">Ver no GitHub</a></div>
         </div>
-        <div class="profile-identity">
-          <h2 id="name" class="profile-name">Nome do perfil</h2>
-          <p class="profile-login">Nick: <span id="nick">@usuario</span></p>
-          <p id="bio" class="profile-bio">A bio pública do perfil aparecerá aqui.</p>
-        </div>
-        <div class="profile-buttons"><a id="profile-link" class="secondary-button" href="#" target="_blank"
-            rel="noopener noreferrer" aria-disabled="true">Perfil no GitHub</a></div>
         <div class="profile-data">
           <div class="profile-stats">
             <div class="stat"><strong id="repositories">0</strong><span>repositórios</span></div>
@@ -71,11 +72,11 @@
 
       <div class="dashboard-grid">
         <section class="panel repositories-panel" aria-labelledby="projects-title">
-          <h2 id="projects-title">Projetos</h2>
+          <h2 id="projects-title">Projetos públicos</h2>
           <div class="panel-empty">Os repositórios públicos do perfil aparecerão aqui.</div>
         </section>
         <aside class="panel readme-panel" aria-labelledby="readme-title">
-          <h2 id="readme-title">README</h2>
+          <h2 id="readme-title">README do perfil</h2>
           <div class="panel-empty">O README do perfil aparecerá aqui quando existir.</div>
         </aside>
       </div>
@@ -103,10 +104,11 @@
         class="primary-button form-button" onclick="ConfirmGithub()">Abrir perfil</button></div>
     <p id="loading-copy" class="loading-copy" role="status" aria-live="polite" hidden>Buscando o perfil…</p>
     <p class="privacy-note">Apenas perfis públicos.</p>
-    <div id="load" class="loading-overlay" role="status" aria-label="Carregando perfil" aria-hidden="true">
-      <div class="loading-spinner" aria-hidden="true"></div>
-    </div>
   </section>
+  <div class="modal-backdrop" aria-hidden="true"></div>
+  <div id="load" class="loading-overlay" role="status" aria-label="Carregando perfil" aria-hidden="true">
+    <div class="loading-spinner" aria-hidden="true"></div>
+  </div>
   <script src="animations.js" defer></script>
   <script src="home.js" defer></script>
 </body>
