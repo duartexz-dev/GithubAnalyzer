@@ -37,6 +37,26 @@ O projeto está em desenvolvimento. A consulta à API e a organização dos dado
 
 O projeto não utiliza frameworks JavaScript nem exige instalação de dependências ou processo de build.
 
+## Agentes de design para GitHub Copilot
+
+O repositório inclui agentes personalizados em `.github/agents/`. Use **Designer Orchestrator** como ponto de entrada: ele entende o pedido, registra o escopo e coordena o especialista visual, QA e auditoria de segurança em etapas separadas.
+
+| Agente | Responsabilidade |
+| --- | --- |
+| Designer Orchestrator | Descoberta, Design Brief e coordenação dos especialistas. |
+| Minimalism Designer | Hierarquia clara, simplicidade e redução de ruído visual. |
+| Maximalism Designer | Composições expressivas sem perder legibilidade. |
+| Glassmorphism Designer | Camadas translúcidas e desfoque com contraste adequado. |
+| Neumorphism Designer | Superfícies táteis e profundidade suave com limites perceptíveis. |
+| Neobrutalism Designer | Geometria, bordas e contraste expressivos. |
+| Editorial Designer | Tipografia, grid e hierarquia para conteúdo denso. |
+| Motion Designer | Microinterações, feedback e transições da interface. |
+| Motion Graphics Designer | Movimento gráfico, tipografia animada e transições de cena. |
+| Design QA/Repair | Verificação e correção de bugs confirmados após a implementação. |
+| Design Security Auditor | Auditoria independente e somente leitura de segurança e privacidade. |
+
+No VS Code, abra o Copilot Chat e selecione o agente desejado no seletor de agentes. Para um trabalho completo de redesign, comece pelo **Designer Orchestrator**. Os agentes de QA e segurança atuam depois da implementação, sem editar em paralelo os mesmos arquivos.
+
 ## Como executar localmente
 
 1. Clone o repositório:
@@ -76,11 +96,12 @@ A consulta é feita diretamente pelo navegador. Não é necessário informar tok
 
 ```text
 GithubAnalyzer/
+├── .github/
+│   └── agents/      # Agentes personalizados de design e QA
 ├── index.html       # Página inicial
 ├── home.html        # Área de consulta e painel do perfil
 ├── home.js          # Consulta à API e organização dos dados
 ├── styles.css       # Estilos principais e responsividade
-├── alert.css        # Estilos dos componentes de alerta
 ├── animations.js    # Rotinas auxiliares de animação
 └── README.md        # Documentação do projeto
 ```
