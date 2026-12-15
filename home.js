@@ -59,7 +59,11 @@ async function ConfirmGithub() {
         //aviso
         setTimeout(() => {
             text.innerHTML = `Precisamos do seu <br><span class="headline-accent">GitHub</span> para o bot procurar seus dados.`;
+            emotion("triste")
         }, 1000)
+
+
+
         return;
     }
 
@@ -67,6 +71,7 @@ async function ConfirmGithub() {
 
     if (!data) {
         text.textContent = "Perfil não encontrado";
+        emotion("triste")
 
         setTimeout(() => {
             load.style.display = "flex";
@@ -74,6 +79,7 @@ async function ConfirmGithub() {
         setTimeout(() => {
             load.style.display = "none";
         }, 1000)
+
 
         return;
 
@@ -90,6 +96,7 @@ async function ConfirmGithub() {
     //aviso
     setTimeout(() => {
         text.innerHTML = `Seu perfil do <br><span class="headline-accent">GitHub</span> foi encontrado!!`;
+        setHumor("pensando");
     }, 1000)
     setTimeout(() => {
         modal.style.display = "none";
