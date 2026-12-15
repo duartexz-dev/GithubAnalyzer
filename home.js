@@ -42,91 +42,80 @@ function MyAccount(data) {
 
 async function ConfirmGithub() {
     const github = document.getElementById("github-user").value.trim();
-    let text = document.getElementById("modal-title");
-    let modal = document.getElementById("modal-search");
-
-    let load = document.getElementById("load");
-
+    const title = document.getElementById("modal-title");
+    const modal = document.getElementById("modal-search");
+    const load = document.getElementById("load");
+    const button = document.getElementById("analyze-profile");
+    const loadingCopy = document.getElementById("loading-copy");
 
     if (!github) {
-        // load
-        setTimeout(() => {
-            load.style.display = "flex";
-        }, 10)
-        setTimeout(() => {
-            load.style.display = "none";
-        }, 1000)
-        //aviso
-        setTimeout(() => {
-            text.innerHTML = `Precisamos do seu <br><span class="headline-accent">GitHub</span> para o bot procurar seus dados.`;
-            emotion("triste")
-        }, 1000)
-
-
-
+        title.textContent = "Digite um usuário do GitHub para começar.";
+        emotion("triste");
+        document.getElementById("github-user").focus();
         return;
     }
 
-    const data = await SearchGithub(github);
+    load.setAttribute("aria-hidden", "false");
+    button.disabled = true;
+    loadingCopy.hidden = false;
+    emotion("pensando");
 
-    if (!data) {
-        text.textContent = "Perfil não encontrado";
-        emotion("triste")
+    try {
+        const data = await SearchGithub(github);
 
-        setTimeout(() => {
-            load.style.display = "flex";
-        }, 10)
-        setTimeout(() => {
-            load.style.display = "none";
-        }, 1000)
+        if (!data) {
+            title.textContent = "Perfil não encontrado";
+            emotion("triste");
+            return;
+        }
 
+        const account = MyAccount(data);
+        const avatar = document.getElementById("img-perfil");
+        const avatarFrame = avatar.closest(".profile-avatar-frame");
+        const profileLink = document.getElementById("profile-link");
+        const blog = document.getElementById("blog");
 
-        return;
+        avatar.src = account.Avatar;
+        avatar.alt = `Avatar de ${account.Nick}`;
+        avatar.hidden = false;
+        avatarFrame.classList.remove("avatar-empty");
 
-    }
+        document.getElementById("nick").textContent = `@${account.Nick}`;
+        document.getElementById("name").textContent = account.Name || account.Nick;
+        document.getElementById("bio").textContent = account.Bio || "Este perfil não tem uma bio pública.";
+        document.getElementById("repositories").textContent = account.Repositories;
+        document.getElementById("followers").textContent = account.Followers;
+        document.getElementById("following").textContent = account.Following;
+        document.getElementById("location").textContent = account.Location || "—";
+        document.getElementById("account-created").textContent = account.Account_Created
+            ? new Date(account.Account_Created).toLocaleDateString("pt-BR", { timeZone: "UTC" })
+            : "—";
+        document.getElementById("account-updated").textContent = account.Account_Updated
+            ? new Date(account.Account_Updated).toLocaleDateString("pt-BR", { timeZone: "UTC" })
+            : "—";
 
-    let account = MyAccount(data)
+        blog.textContent = account.Blog || "—";
+        if (account.Blog) {
+            blog.href = /^https?:\/\//i.test(account.Blog) ? account.Blog : `https://${account.Blog}`;
+        } else {
+            blog.removeAttribute("href");
+        }
 
-    setTimeout(() => {
-        load.style.display = "flex";
-    }, 10)
-    setTimeout(() => {
-        load.style.display = "none";
-    }, 1000)
-    //aviso
-    setTimeout(() => {
-        text.innerHTML = `Seu perfil do <br><span class="headline-accent">GitHub</span> foi encontrado!!`;
-        setHumor("pensando");
-    }, 1000)
-    setTimeout(() => {
-        modal.style.display = "none";
+        profileLink.href = data.html_url;
+        profileLink.removeAttribute("aria-disabled");
+        document.querySelector(".dashboard-backdrop").classList.add("dashboard-ready");
         document.querySelector(".dashboard-backdrop").style.filter = "none";
-    }, 1010)
-
-    let imgPerfil = document.getElementById("img-perfil");
-    let nick = document.getElementById("nick");
-    let user = document.getElementById("User");
-    let bio = document.getElementById("bio");
-    let location = document.getElementById("location");
-    let repositories = document.getElementById("repositories");
-    let accountCreated = document.getElementById("account-created");
-    let accountUpdated = document.getElementById("account-updated");
-    let followers = document.getElementById("followers");
-    let following = document.getElementById("following");
-    let blog = document.getElementById("blog");
-
-    imgPerfil.src = account.Avatar;
-    nick.innerHTML = `${account.Name}`;
-    user.innerHTML = `${account.Nick}`;
-    bio.innerHTML = `${account.Bio}`;
-    repositories.innerHTML = `${account.Repositories}`;
-    followers.innerHTML = `${account.Followers}`;
-    location.innerHTML = `${account.Location}`;
-    accountCreated.innerHTML = `${account.Account_Created}`;
-    accountUpdated.innerHTML = `${account.Account_Updated}`;
-    following.innerHTML = `${account.Following}`;
-    blog.innerHTML = `${account.Blog}`;
-};
+        document.getElementById("profile-empty").hidden = true;
+        document.getElementById("profile-error").hidden = true;
+        title.textContent = "Perfil encontrado!";
+        modal.style.display = "none";
+        emotion("feliz");
+    } finally {
+        load.setAttribute("aria-hidden", "true");
+        button.disabled = false;
+        loadingCopy.hidden = true;
+    }
+}
 
 // Animação
 function emotion(typeEmotion) {
