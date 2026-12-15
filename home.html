@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eef2f8">
+  <meta name="theme-color" content="#090b0f">
   <meta name="description" content="Leia projetos, bio e README de perfis públicos do GitHub.">
   <title>Perfil do GitHub — GithubAnalyzer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 
 <body class="dashboard">
@@ -103,8 +103,8 @@
         class="primary-button form-button" onclick="ConfirmGithub()">Abrir perfil</button></div>
     <p id="loading-copy" class="loading-copy" role="status" aria-live="polite" hidden>Buscando o perfil…</p>
     <p class="privacy-note">Apenas perfis públicos.</p>
-    <div id="load" class="loading-overlay">
-      <div class="loading-spinner"></div>
+    <div id="load" class="loading-overlay" role="status" aria-label="Carregando perfil" aria-hidden="true">
+      <div class="loading-spinner" aria-hidden="true"></div>
     </div>
   </section>
   <script src="animations.js" defer></script>
