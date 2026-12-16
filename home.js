@@ -41,28 +41,88 @@ function MyAccount(data) {
 }
 
 async function getReadme(nick) {
-    const url = `https://api.github.com/repos/${nick}/${nick}/readme`;
+    // [Feito por ChatGPT] Busca o README do repositório de perfil e valida as respostas da API.
+    const username = encodeURIComponent(nick);
+    const url = `https://api.github.com/repos/${username}/${username}/readme`;
 
     try {
-        const response = await fetch(url);
+        const response = await fetch(url, {
+            headers: {
+                Accept: "application/vnd.github+json"
+            }
+        });
 
         if (!response.ok) {
-            throw new Error("Readme não encontrado")
+            throw new Error("README não encontrado");
         }
 
         const data = await response.json();
 
+        if (!data.download_url) {
+            throw new Error("URL do README não encontrada");
+        }
 
         const readmeResponse = await fetch(data.download_url);
-        const readme = await readmeResponse.text();
-        return readme
 
-    }
-    catch (error) {
+        if (!readmeResponse.ok) {
+            throw new Error("Não foi possível baixar o README");
+        }
+
+        return await readmeResponse.text();
+    } catch (error) {
         console.log(error.message);
         return null;
     }
+}
 
+// [Feito por ChatGPT] Converte o Markdown e sanitiza o HTML antes de inserir conteúdo externo na página.
+function renderReadme(markdown, container) {
+    if (!markdown || !markdown.trim()) {
+        container.textContent = "Este perfil não possui um README.md público.";
+        container.classList.remove("readme-markdown");
+        container.classList.add("panel-empty");
+        return;
+    }
+
+    if (!window.marked || !window.DOMPurify) {
+        container.textContent = "Não foi possível carregar o renderizador de Markdown.";
+        container.classList.remove("readme-markdown");
+        container.classList.add("panel-empty");
+        return;
+    }
+
+    try {
+        const parsedMarkdown = window.marked.parse(
+            markdown.replace(/^\\uFEFF/, ""),
+            { gfm: true, breaks: false }
+        );
+
+        const safeHTML = window.DOMPurify.sanitize(parsedMarkdown, {
+            USE_PROFILES: { html: true }
+        });
+
+        container.innerHTML = safeHTML;
+        container.classList.remove("panel-empty");
+        container.classList.add("readme-markdown");
+
+        // [Feito por ChatGPT] Abre links externos em outra aba e carrega imagens sob demanda.
+        container.querySelectorAll("a[href]").forEach((link) => {
+            if (/^https?:\\/\\//i.test(link.href)) {
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+            }
+        });
+
+        container.querySelectorAll("img").forEach((image) => {
+            image.loading = "lazy";
+            image.decoding = "async";
+        });
+    } catch (error) {
+        console.error("Erro ao renderizar o README:", error);
+        container.textContent = "Não foi possível renderizar o README deste perfil.";
+        container.classList.remove("readme-markdown");
+        container.classList.add("panel-empty");
+    }
 }
 
 
@@ -143,16 +203,20 @@ async function ConfirmGithub() {
     const readme = await getReadme(github);
 
     imgPerfil.src = account.Avatar;
-    nick.innerHTML = `${account.Name}`;
-    user.innerHTML = `${account.Nick}`;
-    bio.innerHTML = `${account.Bio}`;
-    repositories.innerHTML = `${readme}`;
-    followers.innerHTML = `${account.Followers}`;
-    location.innerHTML = `${account.Location}`;
-    accountCreated.innerHTML = `${account.Account_Created}`;
-    accountUpdated.innerHTML = `${account.Account_Updated}`;
-    following.innerHTML = `${account.Following}`;
-    blog.innerHTML = `${account.Blog}`;
+    imgPerfil.alt = "Avatar de " + account.Nick;
+    imgPerfil.parentElement.classList.remove("avatar-empty");
+
+    // [Feito por ChatGPT] Usa textContent para dados do perfil e renderReadme() para formatar o Markdown.
+    nick.textContent = account.Name || account.Nick;
+    user.textContent = account.Nick || "—";
+    bio.textContent = account.Bio || "Sem bio pública.";
+    renderReadme(readme, repositories);
+    followers.textContent = account.Followers ?? "0";
+    location.textContent = account.Location || "—";
+    accountCreated.textContent = account.Account_Created || "—";
+    accountUpdated.textContent = account.Account_Updated || "—";
+    following.textContent = account.Following ?? "0";
+    blog.textContent = account.Blog || "—";
 };
 
 // Animação
