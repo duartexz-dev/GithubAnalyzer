@@ -40,6 +40,32 @@ function MyAccount(data) {
     return account;
 }
 
+async function getReadme(nick) {
+    const url = `https://api.github.com/repos/${nick}/${nick}/readme`;
+
+    try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Readme não encontrado")
+        }
+
+        const data = await response.json();
+
+
+        const readmeResponse = await fetch(data.download_url);
+        const readme = await readmeResponse.text();
+        return readme
+
+    }
+    catch (error) {
+        console.log(error.message);
+        return null;
+    }
+
+}
+
+
 async function ConfirmGithub() {
     const github = document.getElementById("github-user").value.trim();
     let text = document.getElementById("modal-title");
@@ -114,12 +140,13 @@ async function ConfirmGithub() {
     let followers = document.getElementById("followers");
     let following = document.getElementById("following");
     let blog = document.getElementById("blog");
+    const readme = await getReadme(github);
 
     imgPerfil.src = account.Avatar;
     nick.innerHTML = `${account.Name}`;
     user.innerHTML = `${account.Nick}`;
     bio.innerHTML = `${account.Bio}`;
-    repositories.innerHTML = `${account.Repositories}`;
+    repositories.innerHTML = `${readme}`;
     followers.innerHTML = `${account.Followers}`;
     location.innerHTML = `${account.Location}`;
     accountCreated.innerHTML = `${account.Account_Created}`;
