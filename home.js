@@ -93,7 +93,7 @@ function renderReadme(markdown, container) {
 
     try {
         const parsedMarkdown = window.marked.parse(
-            markdown.replace(/^\\uFEFF/, ""),
+            markdown.replace(/^\uFEFF/, ""),
             { gfm: true, breaks: false }
         );
 
@@ -107,10 +107,8 @@ function renderReadme(markdown, container) {
 
         // [Feito por ChatGPT] Abre links externos em outra aba e carrega imagens sob demanda.
         container.querySelectorAll("a[href]").forEach((link) => {
-            if (/^https?:\\/\\//i.test(link.href)) {
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-            }
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
         });
 
         container.querySelectorAll("img").forEach((image) => {
