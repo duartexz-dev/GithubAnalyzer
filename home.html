@@ -12,7 +12,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <!-- [Feito por ChatGPT] Atualiza a versão do CSS para carregar os estilos novos do README. -->
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 
 <body class="dashboard">
@@ -77,7 +78,7 @@
         </section>
         <aside class="panel readme-panel" aria-labelledby="readme-title">
           <h2 id="readme-title">README do perfil</h2>
-          <div class="panel-empty" id="repositories">O README do perfil aparecerá aqui quando existir.</div>
+          <div class="panel-empty" id="repositories" aria-live="polite">O README do perfil aparecerá aqui quando existir.</div>
         </aside>
       </div>
 
@@ -109,6 +110,9 @@
   <div id="load" class="loading-overlay" role="status" aria-label="Carregando perfil" aria-hidden="true">
     <div class="loading-spinner" aria-hidden="true"></div>
   </div>
+  <!-- [Feito por ChatGPT] Marked converte Markdown em HTML; DOMPurify sanitiza o resultado antes da exibição. -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@18.1.1/lib/marked.umd.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.17/dist/purify.min.js" defer></script>
   <script src="animations.js" defer></script>
   <script src="home.js" defer></script>
 </body>
